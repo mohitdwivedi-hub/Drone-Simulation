@@ -1,0 +1,60 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid #2a2f37;
+  background: #1b1f25;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.tab {
+  padding: 0.45rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #a7aeb8;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: #e6e8eb;
+  background: #252a32;
+}
+
+.tab.active {
+  color: #fff;
+  background: #2d6cdf;
+}
+
+.tab:focus-visible {
+  outline: 2px solid #7aa7ff;
+  outline-offset: 2px;
+}
+
+.panel {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 60rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
