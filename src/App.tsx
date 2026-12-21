@@ -1,19 +1,19 @@
-import { useState } from 'react'
+import type { JSX } from 'react'
 import { WorkshopTab } from './ui/workshop/WorkshopTab'
 import { CodeTab } from './ui/editor/CodeTab'
 import { FlyTab } from './ui/flight/FlyTab'
+import { useNavStore, type TabId } from './ui/state/navStore'
 import './App.css'
 
-const TABS = [
+const TABS: { id: TabId; label: string; Component: () => JSX.Element }[] = [
   { id: 'workshop', label: 'Workshop', Component: WorkshopTab },
   { id: 'code', label: 'Code', Component: CodeTab },
   { id: 'fly', label: 'Fly', Component: FlyTab },
-] as const
-
-type TabId = (typeof TABS)[number]['id']
+]
 
 export default function App() {
-  const [active, setActive] = useState<TabId>('workshop')
+  const active = useNavStore((s) => s.tab)
+  const setActive = useNavStore((s) => s.setTab)
   const current = TABS.find((t) => t.id === active) ?? TABS[0]
 
   return (

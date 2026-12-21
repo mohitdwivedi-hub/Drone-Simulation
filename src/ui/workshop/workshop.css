@@ -1,0 +1,274 @@
+.workshop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .workshop {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Part pickers */
+.picker {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.picker legend {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: #cfd5dc;
+}
+
+.picker-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.part-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #2a2f37;
+  border-radius: 8px;
+  background: #1b1f25;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.part-card:hover {
+  border-color: #46505c;
+}
+
+.part-card.selected {
+  border-color: #2d6cdf;
+  background: #1c2a42;
+}
+
+.part-card:focus-visible {
+  outline: 2px solid #7aa7ff;
+  outline-offset: 2px;
+}
+
+.part-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.part-meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.78rem;
+  color: #98a2ae;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #7aa7ff;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* Side column */
+.workshop-side {
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.drone-diagram {
+  width: 100%;
+  max-width: 280px;
+  align-self: center;
+  border-radius: 10px;
+  background: #1b1f25;
+}
+
+.dd-arm {
+  stroke: #5a6470;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.dd-body {
+  fill: #3a434e;
+}
+
+.dd-front {
+  fill: #e5484d;
+}
+
+.dd-prop {
+  fill: rgb(122 167 255 / 0.14);
+  stroke: rgb(122 167 255 / 0.55);
+}
+
+.dd-prop-bad {
+  fill: rgb(229 72 77 / 0.18);
+  stroke: #e5484d;
+}
+
+.dd-spin {
+  fill: none;
+  stroke: #9fb3c8;
+  stroke-width: 1.2;
+}
+
+.dd-motor {
+  fill: #1f2730;
+  stroke: #9fb3c8;
+}
+
+.dd-label {
+  fill: #e6e8eb;
+  font-size: 10px;
+  text-anchor: middle;
+}
+
+/* Stats */
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.twr {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: #1b1f25;
+  border-left: 4px solid var(--band);
+}
+
+.twr-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.twr-head strong {
+  font-size: 1.4rem;
+}
+
+.twr-label {
+  margin-left: auto;
+  color: var(--band);
+  font-weight: 600;
+}
+
+.twr-bar {
+  height: 6px;
+  margin-top: 0.35rem;
+  border-radius: 3px;
+  background: #2a2f37;
+  overflow: hidden;
+}
+
+.twr-fill {
+  height: 100%;
+  background: var(--band);
+}
+
+.band-red { --band: #e5484d; }
+.band-orange { --band: #f2994a; }
+.band-yellow { --band: #e8c547; }
+.band-green { --band: #3fb950; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.stat {
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: #1b1f25;
+}
+
+.stat dt {
+  font-size: 0.75rem;
+  color: #98a2ae;
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.stat-hint {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: #7d8793;
+}
+
+.warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.warning {
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.warning-error {
+  background: rgb(229 72 77 / 0.15);
+  border-left: 3px solid #e5484d;
+}
+
+.warning-warning {
+  background: rgb(242 153 74 / 0.13);
+  border-left: 3px solid #f2994a;
+}
+
+.no-warnings {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #3fb950;
+}
+
+/* Go to code */
+.primary {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #2d6cdf;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  background: #3a404a;
+  color: #8a929c;
+  cursor: not-allowed;
+}
+
+.go-code-reason {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: #f0a3a5;
+}
