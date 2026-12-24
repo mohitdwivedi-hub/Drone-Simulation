@@ -80,3 +80,37 @@ export type PartsCatalogue = {
   batteries: BatterySpec[];
   payloads: PayloadSpec[];
 };
+
+/** A build converted to SI and ready to simulate. Built by vehicleModel() in parts.ts. */
+export type VehicleModel = {
+  mass_kg: number;
+  motorCount: 4;
+  motorTimeConstant_s: number;
+  propDiameter_m: number;
+  /** Quadratic drag area Cd*A [m^2]. */
+  dragArea_m2: number;
+  /** Linear drag [N per m/s] (rotor and induced drag, small). */
+  linearDrag_Ns_per_m: number;
+  cells: number;
+  capacity_Ah: number;
+  internalResistance_Ohm: number;
+  /** Full-throttle thrust of one motor at the given pack voltage [N]. */
+  maxThrustPerMotorAt(volts: number): number;
+};
+
+/** Four motor commands, 0..1, in the motor order documented above. */
+export type MotorCmd = [number, number, number, number];
+
+export type SimEvent = {
+  t: number;
+  type:
+    | 'saturation-start'
+    | 'saturation-end'
+    | 'liftoff'
+    | 'touchdown'
+    | 'controller-error'
+    | 'bad-command';
+  message: string;
+  /** Extra numbers, such as touchdown speed [m/s]. */
+  value?: number;
+};

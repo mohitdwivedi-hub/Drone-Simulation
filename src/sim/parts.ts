@@ -10,6 +10,7 @@ import type {
   PartsCatalogue,
   PayloadSpec,
   PropSpec,
+  VehicleModel,
 } from './types';
 
 export type { Build } from './types';
@@ -22,6 +23,8 @@ export const USABLE_CAPACITY = 0.8; // fraction of pack used before landing
 export const FIGURE_OF_MERIT = 0.5;
 /** Motor + ESC efficiency: shaft power / battery power. */
 export const DRIVE_EFFICIENCY = 0.75;
+/** Linear drag per kg of drone [N per m/s per kg]: small rotor/induced drag term. */
+export const LINEAR_DRAG_PER_KG = 0.05;
 
 const G_TO_KG = 1e-3;
 const IN_TO_M = 0.0254;
@@ -84,17 +87,40 @@ export function maxThrustPerMotor_N(motor: MotorSpec, prop: PropSpec, packVolts:
   return t0 * prop.thrustMult * Math.min(speedLimited, torqueLimited);
 }
 
+/** Convert a build to the SI model the sim steps. */
+export function vehicleModel(build: Build, cat: PartsCatalogue = catalogue): VehicleModel {
+  const { frame, motor, prop, battery, payload } = resolveParts(build, cat);
+  const mass_kg =
+    (frame.mass_g + MOTOR_COUNT * (motor.mass_g + prop.mass_g) + battery.mass_g + payload.mass_g) * G_TO_KG;
+  return {
+    mass_kg,
+    motorCount: MOTOR_COUNT,
+    motorTimeConstant_s: motor.timeConstant_s,
+    propDiameter_m: prop.diameter_in * IN_TO_M,
+    dragArea_m2: frame.bodyDragCoef,
+    linearDrag_Ns_per_m: LINEAR_DRAG_PER_KG * mass_kg,
+    cells: battery.cells,
+    capacity_Ah: battery.capacity_mAh * MAH_TO_AH,
+    internalResistance_Ohm: battery.internalResistance_mOhm * 1e-3,
+    maxThrustPerMotorAt: (volts) => maxThrustPerMotor_N(motor, prop, volts),
+  };
+}
+
+/** Battery power to make thrust T [N] on one rotor of diameter D [m], from momentum theory. */
+export function rotorPower_W(thrust_N: number, propDiameter_m: number): number {
+  if (thrust_N <= 0) return 0;
+  const diskArea = Math.PI * (propDiameter_m / 2) ** 2;
+  const idealPower = thrust_N ** 1.5 / Math.sqrt(2 * AIR_DENSITY * diskArea);
+  return idealPower / (FIGURE_OF_MERIT * DRIVE_EFFICIENCY);
+}
+
 /**
  * Battery current to hover [A], from momentum theory:
  * ideal power per rotor = T^1.5 / sqrt(2 * rho * A), divided by the rotor's
  * figure of merit and the drive efficiency, summed over 4 motors, over V.
  */
 export function hoverCurrent_A(weight_N: number, propDiameter_m: number, packVolts: number): number {
-  const thrustPerMotor = weight_N / MOTOR_COUNT;
-  const diskArea = Math.PI * (propDiameter_m / 2) ** 2;
-  const idealPower = thrustPerMotor ** 1.5 / Math.sqrt(2 * AIR_DENSITY * diskArea);
-  const batteryPower = (MOTOR_COUNT * idealPower) / (FIGURE_OF_MERIT * DRIVE_EFFICIENCY);
-  return batteryPower / packVolts;
+  return (MOTOR_COUNT * rotorPower_W(weight_N / MOTOR_COUNT, propDiameter_m)) / packVolts;
 }
 
 export type WarningCode =
@@ -133,14 +159,9 @@ export type BuildStats = {
 const fmt = (x: number, digits = 1) => x.toFixed(digits);
 
 export function computeStats(build: Build, cat: PartsCatalogue = catalogue): BuildStats {
-  const { frame, motor, prop, battery, payload } = resolveParts(build, cat);
+  const { frame, motor, prop, battery } = resolveParts(build, cat);
 
-  const allUpMass_kg =
-    (frame.mass_g +
-      MOTOR_COUNT * (motor.mass_g + prop.mass_g) +
-      battery.mass_g +
-      payload.mass_g) *
-    G_TO_KG;
+  const allUpMass_kg = vehicleModel(build, cat).mass_kg;
   const weight_N = allUpMass_kg * GRAVITY;
 
   const packVoltsNominal = battery.cells * NOMINAL_CELL_V;
