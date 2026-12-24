@@ -59,3 +59,33 @@
 .panel h2 {
   margin-top: 0;
 }
+
+/* Shared buttons */
+.primary {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #2d6cdf;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  background: #3a404a;
+  color: #8a929c;
+  cursor: not-allowed;
+}
+
+.run-error {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid #e5484d;
+  border-radius: 6px;
+  background: rgb(229 72 77 / 0.15);
+  font-size: 0.9rem;
+}

@@ -249,24 +249,6 @@
 }
 
 /* Go to code */
-.primary {
-  width: 100%;
-  padding: 0.6rem 1rem;
-  border: 0;
-  border-radius: 8px;
-  background: #2d6cdf;
-  color: #fff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.primary:disabled {
-  background: #3a404a;
-  color: #8a929c;
-  cursor: not-allowed;
-}
-
 .go-code-reason {
   margin: 0.4rem 0 0;
   font-size: 0.82rem;

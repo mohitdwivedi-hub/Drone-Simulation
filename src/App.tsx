@@ -5,7 +5,7 @@ import { FlyTab } from './ui/flight/FlyTab'
 import { useNavStore, type TabId } from './ui/state/navStore'
 import './App.css'
 
-const TABS: { id: TabId; label: string; Component: () => JSX.Element }[] = [
+const TABS: { id: TabId; label: string; Component: () => JSX.Element | null }[] = [
   { id: 'workshop', label: 'Workshop', Component: WorkshopTab },
   { id: 'code', label: 'Code', Component: CodeTab },
   { id: 'fly', label: 'Fly', Component: FlyTab },
