@@ -5,17 +5,13 @@ export const SPEEDS = [0.25, 0.5, 1, 2, 4] as const
 /**
  * Replay clock for recorded frames. It only reads recorded data; it never
  * steps physics. Time advances with real time times the playback speed.
+ * Remount (change the key) to restart for a new run.
  */
 export function usePlayback(duration: number) {
   const [time, setTime] = useState(0)
   const [playing, setPlaying] = useState(true)
   const [speed, setSpeed] = useState<number>(1)
   const last = useRef<number | null>(null)
-
-  useEffect(() => {
-    setTime(0)
-    setPlaying(true)
-  }, [duration])
 
   useEffect(() => {
     if (!playing) {

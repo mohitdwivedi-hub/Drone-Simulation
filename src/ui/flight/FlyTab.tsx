@@ -1,6 +1,7 @@
 import { useRunStore } from '../state/runStore'
 import { useNavStore } from '../state/navStore'
 import { RunErrorBox } from '../run/RunErrorBox'
+import { Report } from '../report/Report'
 import { PlaybackBar } from './PlaybackBar'
 import { SideView } from './SideView'
 import { usePlayback } from './usePlayback'
@@ -50,6 +51,14 @@ function Replay() {
           />
         </>
       )}
+      <Report
+        run={last}
+        time={pb.time}
+        onSeek={(t) => {
+          pb.setPlaying(false)
+          pb.seek(t)
+        }}
+      />
     </section>
   )
 }
