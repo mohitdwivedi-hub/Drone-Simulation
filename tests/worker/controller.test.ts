@@ -11,7 +11,8 @@ const holdWindow = (r: ReturnType<typeof run>) => r.frames.filter((f) => f.t >= 
 describe('compileController', () => {
   it('returns the controller function', () => {
     const fn = compileController('function controller(s, t, dt, mem) { return [0.1, 0.2, 0.3, 0.4]; }');
-    expect(fn({ t: 0, z: 0, vz: 0, batteryV: 16 }, { z: 2 }, 0.004, {})).toEqual([0.1, 0.2, 0.3, 0.4]);
+    const state = { t: 0, pos: { x: 0, y: 0, z: 0 }, vel: { x: 0, y: 0, z: 0 }, euler: { roll: 0, pitch: 0, yaw: 0 }, gyro: { x: 0, y: 0, z: 0 }, batteryV: 16, z: 0, vz: 0 };
+    expect(fn(state, { x: 0, y: 0, z: 2, yaw: 0 }, 0.004, {})).toEqual([0.1, 0.2, 0.3, 0.4]);
   });
 
   it('reports syntax errors and a missing controller', () => {

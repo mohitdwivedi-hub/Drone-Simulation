@@ -9,7 +9,7 @@ const mission = (duration_s: number, z = 2): VerticalMission => ({
   id: 'test',
   name: 'test',
   duration_s,
-  target: () => ({ z }),
+  target: () => ({ x: 0, y: 0, z, yaw: 0 }),
 });
 
 /** A plain PID altitude hold with hover feed-forward, used as a known-good controller. */
@@ -25,7 +25,7 @@ const pid = (hover: number): ControllerFn => (s, target, dt, mem) => {
 describe('1D vertical sim: guide checks', () => {
   it('holds within 5 cm for 5 s at exactly the Workshop hover throttle', () => {
     const hover = computeStats(DEFAULT_BUILD).hoverThrottle!;
-    const r = runSim(DEFAULT_BUILD, constant(hover), mission(6), 1, { initial: { z: 2, cmd: hover } });
+    const r = runSim(DEFAULT_BUILD, constant(hover), mission(6), 1, { initial: { pos: { z: 2 }, cmd: hover } });
     const steady = r.frames.filter((f) => f.t >= 1);
     expect(steady.length).toBeGreaterThan(490);
     for (const f of steady) expect(Math.abs(f.z - 2)).toBeLessThan(0.05);

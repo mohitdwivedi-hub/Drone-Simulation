@@ -1,13 +1,13 @@
 // Runs one request: compile the controller, run the mission, package the result.
 // Called inside the Web Worker. Kept separate so tests can call it in Node.
 
-import { VERTICAL_MISSIONS } from '../sim/missions';
+import { MISSIONS } from '../sim/missions';
 import { runSim } from '../sim/runner';
 import { compileController } from './compileController';
 import type { RunRequest, RunResponse } from './protocol';
 
 export function handleRun(req: RunRequest): RunResponse {
-  const mission = VERTICAL_MISSIONS[req.missionId];
+  const mission = MISSIONS[req.missionId];
   if (!mission) {
     return { frames: [], events: [], endReason: 'not-run', error: { kind: 'crash', message: `Unknown mission: ${req.missionId}` } };
   }

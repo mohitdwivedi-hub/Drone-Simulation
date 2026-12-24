@@ -52,7 +52,7 @@ export function CodeTab() {
       {last?.error && last.frames.length === 0 && <RunErrorBox error={last.error} />}
       <p className="code-help">
         Write <code>controller(state, target, dt, mem)</code>. It is called 250 times a second and returns 4 motor
-        commands from 0 to 1. Motor order: 0 front-right, 1 rear-left, 2 front-left, 3 rear-right.
+        commands from 0 to 1. Motor order: 0 front-right, 1 rear-left, 2 front-left, 3 rear-right. <code>mix(throttle, roll, pitch, yaw)</code> builds them for you.
       </p>
       <div className="code-editor">
         <Suspense fallback={<div className="editor-loading">Loading editor…</div>}>

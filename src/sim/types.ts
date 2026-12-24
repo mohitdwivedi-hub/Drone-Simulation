@@ -83,7 +83,16 @@ export type PartsCatalogue = {
 
 /** A build converted to SI and ready to simulate. Built by vehicleModel() in parts.ts. */
 export type VehicleModel = {
+  /** Total mass, payload included. */
   mass_kg: number;
+  /** Frame + battery (the central box for inertia). */
+  coreMass_kg: number;
+  payloadMass_kg: number;
+  /** One motor plus its prop (point mass at the arm tip). */
+  rotorMass_kg: number;
+  armLength_m: number;
+  /** Yaw reaction torque per newton of thrust [m]. */
+  torqueRatio_m: number;
   motorCount: 4;
   motorTimeConstant_s: number;
   propDiameter_m: number;

@@ -94,6 +94,11 @@ export function vehicleModel(build: Build, cat: PartsCatalogue = catalogue): Veh
     (frame.mass_g + MOTOR_COUNT * (motor.mass_g + prop.mass_g) + battery.mass_g + payload.mass_g) * G_TO_KG;
   return {
     mass_kg,
+    coreMass_kg: (frame.mass_g + battery.mass_g) * G_TO_KG,
+    payloadMass_kg: payload.mass_g * G_TO_KG,
+    rotorMass_kg: (motor.mass_g + prop.mass_g) * G_TO_KG,
+    armLength_m: frame.armLength_m,
+    torqueRatio_m: prop.torqueRatio,
     motorCount: MOTOR_COUNT,
     motorTimeConstant_s: motor.timeConstant_s,
     propDiameter_m: prop.diameter_in * IN_TO_M,
