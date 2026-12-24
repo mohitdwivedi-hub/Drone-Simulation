@@ -1,0 +1,57 @@
+.code-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: calc(100vh - 7rem);
+}
+
+.code-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.code-toolbar select,
+.code-toolbar button:not(.primary) {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #2a2f37;
+  border-radius: 6px;
+  background: #1b1f25;
+  color: inherit;
+  font: inherit;
+}
+
+.code-toolbar button:not(.primary) {
+  cursor: pointer;
+}
+
+.code-mission {
+  color: #98a2ae;
+  font-size: 0.85rem;
+}
+
+.code-toolbar .run-button {
+  width: auto;
+  margin-left: auto;
+  padding-inline: 1.6rem;
+}
+
+.code-help {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #98a2ae;
+}
+
+.code-editor {
+  flex: 1;
+  min-height: 300px;
+  border: 1px solid #2a2f37;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.editor-loading {
+  padding: 1rem;
+  color: #98a2ae;
+}

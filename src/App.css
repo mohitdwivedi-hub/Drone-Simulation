@@ -1,0 +1,91 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid #2a2f37;
+  background: #1b1f25;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.tab {
+  padding: 0.45rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #a7aeb8;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: #e6e8eb;
+  background: #252a32;
+}
+
+.tab.active {
+  color: #fff;
+  background: #2d6cdf;
+}
+
+.tab:focus-visible {
+  outline: 2px solid #7aa7ff;
+  outline-offset: 2px;
+}
+
+.panel {
+  flex: 1;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 84rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+/* Shared buttons */
+.primary {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #2d6cdf;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  background: #3a404a;
+  color: #8a929c;
+  cursor: not-allowed;
+}
+
+.run-error {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid #e5484d;
+  border-radius: 6px;
+  background: rgb(229 72 77 / 0.15);
+  font-size: 0.9rem;
+}

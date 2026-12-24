@@ -1,0 +1,37 @@
+{
+  "frames": [
+    { "id": "frame-3in", "name": "3 inch cinewhoop-style frame", "mass_g": 60, "armLength_m": 0.065, "maxPropIn": 3, "bodyDragCoef": 0.004 },
+    { "id": "frame-5in", "name": "5 inch freestyle frame", "mass_g": 160, "armLength_m": 0.1125, "maxPropIn": 5.1, "bodyDragCoef": 0.008 },
+    { "id": "frame-7in", "name": "7 inch long-range frame", "mass_g": 220, "armLength_m": 0.15, "maxPropIn": 7.5, "bodyDragCoef": 0.012 },
+    { "id": "frame-10in", "name": "10 inch heavy-lift frame", "mass_g": 450, "armLength_m": 0.225, "maxPropIn": 10.5, "bodyDragCoef": 0.025 }
+  ],
+  "motors": [
+    { "id": "motor-1404-3800", "name": "1404 3800KV", "mass_g": 9.5, "kv": 3800, "maxThrust_g_at_nominal": 380, "refPropIn": 3, "nominalCells": 4, "maxCurrent_A": 15, "timeConstant_s": 0.02 },
+    { "id": "motor-2004-2800", "name": "2004 2800KV", "mass_g": 22, "kv": 2800, "maxThrust_g_at_nominal": 750, "refPropIn": 4, "nominalCells": 4, "maxCurrent_A": 25, "timeConstant_s": 0.025 },
+    { "id": "motor-2306-2450", "name": "2306 2450KV", "mass_g": 32, "kv": 2450, "maxThrust_g_at_nominal": 1300, "refPropIn": 5, "nominalCells": 4, "maxCurrent_A": 40, "timeConstant_s": 0.03 },
+    { "id": "motor-2207-1950", "name": "2207 1950KV", "mass_g": 33, "kv": 1950, "maxThrust_g_at_nominal": 1600, "refPropIn": 5, "nominalCells": 6, "maxCurrent_A": 45, "timeConstant_s": 0.03 },
+    { "id": "motor-2806-1300", "name": "2806.5 1300KV", "mass_g": 50, "kv": 1300, "maxThrust_g_at_nominal": 1800, "refPropIn": 7, "nominalCells": 6, "maxCurrent_A": 45, "timeConstant_s": 0.04 },
+    { "id": "motor-2810-700", "name": "2810 700KV", "mass_g": 72, "kv": 700, "maxThrust_g_at_nominal": 3000, "refPropIn": 10, "nominalCells": 6, "maxCurrent_A": 40, "timeConstant_s": 0.06 }
+  ],
+  "props": [
+    { "id": "prop-3018-tri", "name": "3018 tri-blade", "diameter_in": 3, "mass_g": 2, "thrustMult": 1.0, "torqueRatio": 0.012 },
+    { "id": "prop-4024-bi", "name": "4024 two-blade", "diameter_in": 4, "mass_g": 3, "thrustMult": 0.95, "torqueRatio": 0.014 },
+    { "id": "prop-5040-tri", "name": "5040 tri-blade", "diameter_in": 5, "mass_g": 4.5, "thrustMult": 1.0, "torqueRatio": 0.016 },
+    { "id": "prop-6030-bi", "name": "6030 two-blade", "diameter_in": 6, "mass_g": 6, "thrustMult": 0.95, "torqueRatio": 0.018 },
+    { "id": "prop-7040-tri", "name": "7040 tri-blade", "diameter_in": 7, "mass_g": 8, "thrustMult": 1.05, "torqueRatio": 0.02 },
+    { "id": "prop-1045-bi", "name": "1045 two-blade", "diameter_in": 10, "mass_g": 15, "thrustMult": 1.0, "torqueRatio": 0.025 }
+  ],
+  "batteries": [
+    { "id": "bat-2s-450", "name": "2S 450 mAh 80C", "cells": 2, "capacity_mAh": 450, "mass_g": 28, "internalResistance_mOhm": 40, "maxC": 80 },
+    { "id": "bat-3s-850", "name": "3S 850 mAh 75C", "cells": 3, "capacity_mAh": 850, "mass_g": 75, "internalResistance_mOhm": 30, "maxC": 75 },
+    { "id": "bat-4s-650", "name": "4S 650 mAh 95C", "cells": 4, "capacity_mAh": 650, "mass_g": 80, "internalResistance_mOhm": 35, "maxC": 95 },
+    { "id": "bat-4s-1500", "name": "4S 1500 mAh 120C", "cells": 4, "capacity_mAh": 1500, "mass_g": 185, "internalResistance_mOhm": 20, "maxC": 120 },
+    { "id": "bat-6s-1300", "name": "6S 1300 mAh 150C", "cells": 6, "capacity_mAh": 1300, "mass_g": 215, "internalResistance_mOhm": 25, "maxC": 150 },
+    { "id": "bat-6s-5000", "name": "6S 5000 mAh 50C", "cells": 6, "capacity_mAh": 5000, "mass_g": 780, "internalResistance_mOhm": 15, "maxC": 50 }
+  ],
+  "payloads": [
+    { "id": "payload-none", "name": "None", "mass_g": 0 },
+    { "id": "payload-camera", "name": "Small camera", "mass_g": 30 },
+    { "id": "payload-parcel", "name": "Parcel", "mass_g": 250 }
+  ]
+}
